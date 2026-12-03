@@ -2,7 +2,7 @@
 title: MicroPets Runner
 client: MicroPets (CUBIX)
 year: '2022'
-category: Product
+category: ['Game', 'Mobile App']
 excerpt: Eight-month Waterfall game delivery launching 99.8% crash-free at 4.6 stars
 description: Authored the Game Design Document and executed an end-to-end Waterfall build to 100% of predefined scope on schedule and budget.
 image:
