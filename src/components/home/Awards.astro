@@ -1,22 +1,122 @@
 ---
 import SectionHeading from '../SectionHeading.astro';
-import { awards, awardsHeading } from '~/data/awards';
+import { awardsHeading } from '~/data/awards';
+
+const education = [
+  {
+    title: 'B.S., Computer Science',
+    meta: 'University of Karachi — 2017–2020',
+  },
+  {
+    title: 'Intermediate, Pre-Engineering',
+    meta: 'Sir Adamjee Institute — 2014–2016',
+  },
+  {
+    title: 'Matriculation, AKUEB (Science)',
+    meta: 'Sultan Mohamed Shah Aga Khan School, Karachi — 2014',
+  },
+];
+
+const certifications = [
+  {
+    title: 'AI Fluency Framework & Foundations',
+    meta: 'Anthropic — 2026',
+  },
+  {
+    title: 'Certified ScrumMaster® (CSM)',
+    meta: 'Scrum Alliance — 2025',
+  },
+  {
+    title: 'Product Roadmapping Micro-Certification (PRC™)',
+    meta: 'Product School — 2023',
+  },
+  {
+    title: 'Generative AI Overview for Project Managers',
+    meta: 'Project Management Institute — 2023',
+  },
+  {
+    title: 'Scrum Foundation Professional Certificate (SFPC)',
+    meta: 'CertiProf — 2023',
+  },
+];
 ---
 
 <section class="recognition" id="recognition" aria-labelledby="rec-h">
   <div class="wrap sec">
     <SectionHeading class="rev" eyebrow={awardsHeading.eyebrow} title={awardsHeading.title} id="rec-h" />
-    <div class="awards">
-      {
-        awards.map((award) => (
-          <article class="award rev">
-            <span class="award-yr">{award.year}</span>
-            <h3>{award.title}</h3>
-            <p>{award.detail}</p>
-            <span class="pill pill-lime">{award.tag}</span>
-          </article>
-        ))
-      }
+
+    <div class="cred-cols">
+      <div class="cred-col rev">
+        <p class="eyebrow cred-sub">Education</p>
+        <div class="cred-list">
+          {
+            education.map((item) => (
+              <article class="cred-row">
+                <h3>{item.title}</h3>
+                <p>{item.meta}</p>
+              </article>
+            ))
+          }
+        </div>
+      </div>
+
+      <div class="cred-col rev rev-d1">
+        <p class="eyebrow cred-sub">Certifications</p>
+        <div class="cred-list">
+          {
+            certifications.map((item) => (
+              <article class="cred-row">
+                <h3>{item.title}</h3>
+                <p>{item.meta}</p>
+              </article>
+            ))
+          }
+        </div>
+      </div>
     </div>
   </div>
 </section>
+
+<style>
+  .cred-cols {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 48px;
+    margin-top: 40px;
+  }
+
+  @media (min-width: 768px) {
+    .cred-cols {
+      grid-template-columns: 1fr 1fr;
+      gap: 64px;
+    }
+  }
+
+  .cred-sub {
+    margin-bottom: 16px;
+  }
+
+  .cred-list {
+    border-top: 1px solid var(--border-subtle, rgba(16, 17, 16, 0.12));
+  }
+
+  .cred-row {
+    padding: 20px 0;
+    border-bottom: 1px solid var(--border-subtle, rgba(16, 17, 16, 0.12));
+  }
+
+  .cred-row h3 {
+    margin: 0;
+    font-size: 18px;
+    font-weight: 600;
+    line-height: 1.35;
+    color: inherit;
+  }
+
+  .cred-row p {
+    margin: 6px 0 0;
+    font-size: 14px;
+    line-height: 1.5;
+    opacity: 0.68;
+  }
+</style>
