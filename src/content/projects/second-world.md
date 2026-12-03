@@ -2,7 +2,7 @@
 title: Second World
 client: Second World (CUBIX)
 year: '2023'
-category: Product
+category: ['Game', 'Blockchain']
 excerpt: Free-to-play 3D strategy MVP shipped in six months using hybrid Scrum & Kanban
 description: Combined project governance with game logic design to deliver an F2P city-builder MVP on schedule while lifting team velocity by 25%.
 image:
