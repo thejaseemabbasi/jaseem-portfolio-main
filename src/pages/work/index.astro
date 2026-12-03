@@ -11,8 +11,13 @@ const projects = (await getCollection('projects'))
   .filter(isVisible)
   .sort((a, b) => a.data.order - b.data.order);
 
-/* Filter chips are built from the categories actually in use. */
-const categories = [...new Set(projects.map((p) => p.data.category))].sort();
+const categories = [
+  ...new Set(
+    projects.flatMap((p) =>
+      Array.isArray(p.data.category) ? p.data.category : [p.data.category],
+    ),
+  ),
+].sort();
 
 const jsonLd = graph([
   personSchema(siteConfig),
@@ -25,10 +30,10 @@ const jsonLd = graph([
 
 <PageLayout
   title="Work"
-  heading="Six projects, six different arguments."
+  heading="Programs delivered across enterprise, mobile, and games."
   eyebrow="Selected work"
-  intro="Each of these started as a half-finished thing somebody was quietly worried about. The case studies say what was wrong, what changed, and what I would do differently."
-  description="Selected case studies in art direction, interface design, identity and design systems."
+  intro="Case studies across enterprise CMS transformations, multi-platform SaaS products, e-commerce, and live mobile games—covering scope, governance, and measurable outcomes."
+  description="Selected case studies by Jaseem Abbasi across enterprise CMS, SaaS, mobile apps, and games."
   crumbs={[{ label: 'Work' }]}
   jsonLd={jsonLd}
 >
@@ -84,13 +89,14 @@ const jsonLd = graph([
 
       let shown = 0;
       for (const card of cards) {
-        const match = filter === 'all' || card.dataset.category === filter;
+        const cats = (card.dataset.category ?? '').split(',').map((s) => s.trim());
+        const match = filter === 'all' || cats.includes(filter);
         card.hidden = !match;
         if (match) shown += 1;
       }
 
       if (status) {
-        const label = filter === 'all' ? 'all disciplines' : filter;
+        const label = filter === 'all' ? 'all categories' : filter;
         status.textContent = `${shown} ${shown === 1 ? 'project' : 'projects'} shown for ${label}.`;
       }
     });
