@@ -2,7 +2,7 @@
 title: PartyShark Marketplace
 client: PartyShark (CUBIX)
 year: '2022'
-category: Product
+category: ['Mobile App', 'SaaS']
 excerpt: Three-sided mobile & web event marketplace with Stripe payouts
 description: Delivered a dual-interface marketplace connecting hosts, guests, and event vendors with Stripe flows and club leaderboards.
 image:
