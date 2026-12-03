@@ -8,14 +8,11 @@ interface Props {
 }
 
 const { testimonial, class: className } = Astro.props;
-const { quote, name, role, avatar, avatarAlt, rating } = testimonial;
+const { quote, name, role, avatar, avatarAlt } = testimonial;
 ---
 
 <article class:list={['tst-card', className]}>
-  <div class="tst-top">
-    <div class="stars" role="img" aria-label={`Rated ${rating} out of 5`}>
-      {Array.from({ length: rating }).map(() => <Icon name="star" class="ic-sm" />)}
-    </div>
+  <div class="tst-top" style="justify-content: flex-end;">
     <Icon name="quote" class="ic-lg muted" style="opacity:.28" />
   </div>
   <blockquote>{quote}</blockquote>
