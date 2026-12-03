@@ -2,7 +2,7 @@
 title: Zayed National Museum
 client: Zayed National Museum (Technyx Systems)
 year: '2026'
-category: ['Website', 'Enterprise CMS']
+category: ['Website', 'Mobile App', 'Enterprise CMS']
 excerpt: Seven-language Sitecore CMS website and companion iOS/Android apps shipped on budget
 description: End-to-end delivery across a flagship cultural institution's seven-language Sitecore CMS platform and mobile apps.
 image:
