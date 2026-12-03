@@ -2,7 +2,7 @@
 title: WAGMI Defense
 client: WAGMI Game Co. (CUBIX)
 year: '2023'
-category: Product
+category: ['Game', 'Mobile App', 'Blockchain']
 excerpt: Scaled a $1M+ mobile & Web3 game from fixed-price MVP to 20K+ downloads
 description: Led cross-functional game and Web3 delivery alongside former EA, Call of Duty, and Apple executives.
 image:
