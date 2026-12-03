@@ -2,7 +2,7 @@
 title: ADGM Multi-Site DXP
 client: Abu Dhabi Global Market (OVRLOD)
 year: '2025'
-category: Web
+category: ['Website', 'Enterprise CMS']
 excerpt: Migrated 5,000+ pages across five institutional sites to Optimizely DXP
 description: Directed a $1M+ multi-site migration onto Optimizely DXP with a 25+ specialist team, transitioning into an SLA-governed retainer.
 image:
