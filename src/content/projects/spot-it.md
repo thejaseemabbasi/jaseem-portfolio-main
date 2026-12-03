@@ -2,7 +2,7 @@
 title: Spot It Parking
 client: Spot It (CUBIX)
 year: '2022'
-category: Product
+category: ['Mobile App', 'SaaS']
 excerpt: Real-time peer-to-peer parking marketplace shipped in 6–8 months
 description: Led Agile delivery for a real-time mobile marketplace connecting drivers with available parking spaces and secure in-app payments.
 image:
