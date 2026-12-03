@@ -2,7 +2,7 @@
 title: ADFW AI DAM Platform
 client: ADGM · Abu Dhabi Finance Week (Technyx Systems)
 year: '2026'
-category: Product
+category: ['Enterprise CMS', 'SaaS']
 excerpt: AI-powered digital asset management built for fixed event deadlines
 description: Led delivery of an AI-driven Digital Asset Management (DAM) system supporting high-volume media operations for Abu Dhabi Finance Week.
 image:
