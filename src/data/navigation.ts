@@ -2,16 +2,13 @@ import type { NavItem } from '~/types';
 
 /**
  * Primary navigation.
- *
- * `anchor` is used only on the homepage: when the visitor is already on
- * `/`, the link jumps to that section instead of reloading the page.
  */
 export const primaryNav: NavItem[] = [
   { label: 'Home', href: '/' },
-  { label: 'About', href: '/about/', anchor: '#about' },
-  { label: 'Services', href: '/services/', anchor: '#services' },
-  { label: 'Work', href: '/work/', anchor: '#work' },
-  { label: 'Journal', href: '/journal/', anchor: '#journal' },
+  { label: 'About', href: '/about/' },
+  { label: 'Services', href: '/services/' },
+  { label: 'Work', href: '/work/' },
+  { label: 'Journal', href: '/journal/' },
   { label: 'Contact', href: '/contact/' },
 ];
 
@@ -34,6 +31,5 @@ export const footerNav = {
   legal: [
     { label: 'Privacy', href: '/privacy/' },
     { label: 'Terms', href: '/terms/' },
-    { label: 'RSS', href: '/rss.xml' },
   ] satisfies NavItem[],
 };
