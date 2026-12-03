@@ -2,7 +2,7 @@
 title: LMCC Platform
 client: Southern California LMCC (CUBIX)
 year: '2023'
-category: Product
+category: ['Mobile App', 'SaaS']
 excerpt: Standardized PRDs and KPI dashboards, lifting workflow efficiency by 70%
 description: Led product and project delivery for a labor-relations mobile and web platform across iOS, Android, and Web.
 image:
