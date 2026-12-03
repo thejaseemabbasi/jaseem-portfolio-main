@@ -2,7 +2,7 @@
 title: Domino Earning World
 client: Domino Earning World (CUBIX)
 year: '2023'
-category: Product
+category: ['Website', 'Game', 'Blockchain']
 excerpt: Multiplayer blockchain dominoes platform with rules engine and NFT avatars
 description: Led product and project delivery from PRD and multiplayer scoring logic through a phased launch and customizable NFT avatar marketplace.
 image:
