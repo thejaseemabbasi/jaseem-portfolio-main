@@ -26,6 +26,7 @@ const projects = defineCollection({
     /** Shown on the card and in the case-study header. */
     client: z.string(),
     year: z.string(),
+    role: z.string().optional(),
     /** Drives the filter chips on /work. */
 category: z.union([
       z.enum(['Website', 'Enterprise CMS', 'Game', 'Mobile App', 'Blockchain', 'SaaS', 'Product', 'Brand', 'Web']),
