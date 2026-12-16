@@ -13,7 +13,7 @@ import { graph, breadcrumbSchema, personSchema } from '~/lib/jsonld';
 export const getStaticPaths = (async () => {
   const projects = (await getCollection('projects'))
     .filter(isVisible)
-    .sort((a, b) => a.data.order - b.data.order);
+    .sort((a, b) => a.data.order - b.order);
 
   return projects.map((project, i) => ({
     params: { slug: project.id },
@@ -32,6 +32,7 @@ interface Props {
 const { project, next } = Astro.props;
 const { Content } = await render(project);
 const d = project.data;
+const categories = Array.isArray(d.category) ? d.category : d.category ? [d.category] : [];
 
 const jsonLd = graph([
   personSchema(siteConfig),
@@ -54,13 +55,9 @@ const jsonLd = graph([
     <section class="wrap phero">
       <div class="rev">
         <Breadcrumbs items={[{ label: 'Work', href: '/work/' }, { label: d.title }]} />
-        <div style="display:flex;flex-wrap:wrap;align-items:center;gap:16px">
-          {(Array.isArray(d.category) ? d.category : [d.category]).map((cat) => (
-            <span class="eyebrow" style="margin:0">{cat}</span>
-          ))}
-          <span style="font-size:12px;font-weight:600;letter-spacing:.1em;color:var(--swp-slate)">
-            &middot; {d.year}
-          </span>
+        <div class="eyebrow-row">
+          {categories.map((cat) => <span class="eyebrow" style="margin:0">{cat}</span>)}
+          <span class="eyebrow-year">&middot; {d.year}</span>
         </div>
         <h1 class="d1" style="font-size:clamp(38px,6.4vw,76px);margin:16px 0 20px">{d.title}</h1>
         <p class="lead" style="max-width:58ch">{d.description}</p>
@@ -103,34 +100,51 @@ const jsonLd = graph([
           }
         </div>
 
-        <aside class="case-aside rev rev-d1" aria-label="Project details">
-          <div class="case-fact">
+        <aside class="case-aside snapshot-card rev rev-d1" aria-label="Project details">
+          <div class="snapshot-head">
+            <span class="snapshot-eyebrow"><span class="snapshot-dot"></span>Project Snapshot</span>
+            <span class="snapshot-year">{d.year}</span>
+          </div>
+
+          <div class="snapshot-fact">
             <b>Client</b>
             <p>{d.client}</p>
           </div>
-          <div class="case-fact">
-            <b>Year</b>
-            <p>{d.year}</p>
-          </div>
+
+          {
+            d.role && (
+              <div class="snapshot-fact">
+                <b>My Role &amp; Team</b>
+                <p>{d.role}</p>
+              </div>
+            )
+          }
+
           {
             d.services.length > 0 && (
-              <div class="case-fact">
+              <div class="snapshot-fact">
                 <b>Services</b>
                 <ul>{d.services.map((s) => <li>{s}</li>)}</ul>
               </div>
             )
           }
+
           {
             d.technologies.length > 0 && (
-              <div class="case-fact">
+              <div class="snapshot-fact">
                 <b>Tools</b>
-                <div>{d.technologies.map((t) => <span class="pill">{t}</span>)}</div>
+                <div class="snapshot-pills">
+                  {d.technologies.map((t) => <span class="snapshot-pill">{t}</span>)}
+                </div>
               </div>
             )
           }
+
           {
             d.externalUrl && (
-              <Button href={d.externalUrl} variant="outline">Visit the site</Button>
+              <div class="snapshot-cta">
+                <Button href={d.externalUrl} variant="primary">Visit live project</Button>
+              </div>
             )
           }
         </aside>
@@ -151,3 +165,128 @@ const jsonLd = graph([
 
   <Cta />
 </BaseLayout>
+
+<style>
+  .eyebrow-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 16px;
+  }
+
+  .eyebrow-year {
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    color: var(--swp-slate);
+  }
+
+  /* Option A · Warm Mist Project Snapshot */
+  .snapshot-card {
+    background: var(--swp-mist);
+    border: 1px solid var(--swp-line);
+    border-radius: 18px;
+    padding: 24px;
+    color: var(--swp-ink);
+  }
+
+  .snapshot-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-bottom: 14px;
+    margin-bottom: 10px;
+    border-bottom: 1px solid var(--swp-line);
+  }
+
+  .snapshot-eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--swp-slate);
+  }
+
+  .snapshot-dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 999px;
+    background: var(--swp-lime);
+    display: inline-block;
+  }
+
+  .snapshot-year {
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--swp-slate);
+  }
+
+  .snapshot-fact {
+    padding: 12px 0;
+    border-bottom: 1px solid rgba(16, 17, 16, 0.08);
+  }
+
+  .snapshot-fact:last-of-type {
+    border-bottom: none;
+  }
+
+  .snapshot-fact b {
+    display: block;
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--swp-slate);
+    margin-bottom: 4px;
+  }
+
+  .snapshot-fact p {
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--swp-ink);
+    margin: 0;
+  }
+
+  .snapshot-fact ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+
+  .snapshot-fact li {
+    font-size: 13.5px;
+    color: var(--swp-ink);
+  }
+
+  .snapshot-pills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-top: 6px;
+  }
+
+  .snapshot-pill {
+    font-size: 12px;
+    font-weight: 500;
+    padding: 4px 10px;
+    border-radius: 999px;
+    background: #ffffff;
+    border: 1px solid var(--swp-line);
+    color: var(--swp-ink);
+  }
+
+  .snapshot-cta {
+    margin-top: 16px;
+  }
+
+  .snapshot-cta :global(.btn) {
+    width: 100%;
+    justify-content: center;
+  }
+</style>
