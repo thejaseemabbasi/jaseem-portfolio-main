@@ -1,622 +1,220 @@
-# SWP Freelancer Portfolio
+# Jaseem Abbasi | Portfolio & Case Studies
 
-A fast, accessible Astro portfolio theme for freelance art directors, designers
-and small studios. Case studies, services, a journal, testimonials and an FAQ —
-built as static HTML with a few kilobytes of vanilla JavaScript and no UI
-framework.
+Personal portfolio and case study website for **Jaseem Abbasi**, Technical Project Manager, Delivery Manager, and Certified ScrumMaster® (CSM). Built with Astro as static HTML with plain CSS and minimal vanilla JavaScript.
 
 ![The theme's homepage: a large Space Grotesk name, a portrait card with an availability badge, and a client logo strip, on a lime, ink and off-white palette](public/preview.png)
 
-## Demo
+![The theme's homep**Live Site:** [https://thejaseemabbasi.com/](https://thejaseemabbasi.com/)
+**Repository:** [https://github.com/thejaseemabbasi/jaseem-portfolio-main](https://github.com/thejaseemabbasi/jaseem-portfolio-main)
 
-**https://swp-freelancer-portfolio.vercel.app/**
-
-Source: [github.com/Scintillaweb/swp-freelancer-portfolio](https://github.com/Scintillaweb/swp-freelancer-portfolio)
+---
 
 ## Features
 
-- **Astro 7, static output.** Every route is prerendered. No adapter, no server.
-- **No UI framework.** Astro components, plain CSS, and roughly 5 KB of vanilla
-  JavaScript on the heaviest page — about 2 KB over the wire.
-- **Twelve page routes** — home, about, services (index + detail), work
-  (index + case study), journal (index + article), contact, privacy, terms and
-  a custom 404 — plus `rss.xml`, `robots.txt` and a sitemap. The demo content
-  builds out to 27 pages.
-- **Content collections** for projects, services and journal posts, with typed
-  frontmatter schemas and draft support.
-- **One config file.** Name, role, contact details, social links and SEO
-  defaults all live in `src/config/site.ts`.
-- **Case studies** with results figures, client facts, services, tooling and a
-  next-project link.
-- **Journal** with categories, tags, reading time, an RSS feed and BlogPosting
-  structured data.
-- **Filterable work grid** built from the categories actually in use, with an
-  `aria-live` result count.
-- **Accessible by construction** — skip link, visible focus rings, a native
-  `<details>` accordion, a keyboard-operable nav drawer, one `h1` per page and
-  a palette checked against WCAG AA.
-- **Works without JavaScript.** Content renders, the accordion opens, and the
-  mobile drawer degrades to a plain visible list.
-- **Respects `prefers-reduced-motion`.** The reveal animation is opt-in under
-  `prefers-reduced-motion: no-preference`, so it can never leave content stuck
-  invisible.
-- **Self-hosted variable fonts.** Two WOFF2 files cover every weight; no request
-  leaves your domain.
-- **Custom SVG throughout** — a 29-icon sprite, three project artworks, two
-  device mockups, a signature mark and the monogram behind the favicon and app
-  icons. No icon library. Header and footer take raster logo files, swappable
-  in one config block.
-- **SEO built in** — canonical URLs, Open Graph, Twitter cards, JSON-LD
-  (`Person`, `WebSite`, `BlogPosting`, `BreadcrumbList`), a generated sitemap
-  and a generated `robots.txt`.
+- **Astro 7, static output.** Every route is prerendered at build time. No adapter, no server runtime.
+- **No UI framework.** Built with Astro components, plain CSS custom properties, and ~5 KB of vanilla JavaScript on the heaviest page (~2 KB gzipped).
+- **Twelve page routes.** Home (`/`), About (`/about/`), Services (`/services/` + detail), Work (`/work/` + case study), Journal (`/journal/` + article), Contact (`/contact/`), Privacy (`/privacy/`), Terms (`/terms/`), and a custom 404, plus `rss.xml`, `robots.txt`, and `sitemap-index.xml`.
+- **Typed content collections.** Case studies (`src/content/projects/`), service offerings (`src/content/services/`), and journal posts (`src/content/blog/`) are validated with typed frontmatter schemas in `src/content.config.ts`.
+- **Multi-category work filtering.** `/work/` dynamically builds filter chips from the active project categories (`Website`, `Enterprise CMS`, `Game`, `Mobile App`, `Blockchain`, `SaaS`) with an `aria-live` result count.
+- **Case studies with measurable outcomes.** Each project includes results metrics, client metadata, services, tooling, external project links, and a next-project link.
+- **Journal & AI operations writing.** Includes categories, tags, reading time, an RSS feed, and `BlogPosting` structured data.
+- **Interactive contact form.** Connected to Formspree via `fetch` with a native `<dialog>` Thank You confirmation popup and automatic form reset.
+- **Custom brand kit & photography.** Upright `JA` monogram favicon, light/dark header and footer logos, studio portraits, and custom WebP project covers stored locally.
+- **Accessible by construction.** Skip link, visible `:focus-visible` rings, native `<details>` FAQ accordion, keyboard-operable mobile drawer, single `h1` per page, and WCAG AA verified contrast.
+- **Works without JavaScript & respects motion preferences.** Core content, FAQ accordions, and navigation degrade cleanly; animations opt in under `prefers-reduced-motion: no-preference`.
+- **Self-hosted variable fonts.** Local WOFF2 font files (Space Grotesk & Inter Tight) with zero external font CDN requests.
+- **Built-in SEO.** Canonical URLs, Open Graph, Twitter cards, JSON-LD (`Person`, `WebSite`, `BlogPosting`, `BreadcrumbList`), generated sitemap, and `robots.txt`.
 
-## Tech stack
+---
 
-| | |
-| --- | --- |
-| Framework | [Astro](https://astro.build) 7.3 |
+## Tech Stack
+
+| Layer | Choice |
+| :--- | :--- |
+| Framework | Astro 7.3 |
 | Language | TypeScript (strict) |
-| Styling | Plain CSS with custom properties — no preprocessor, no utility framework |
-| Content | Astro content collections (Markdown) |
+| Styling | Plain CSS with custom properties (no preprocessor or utility framework) |
+| Content | Astro Content Collections (Markdown) |
 | Integrations | `@astrojs/sitemap`, `@astrojs/rss` |
 | Tooling | `@astrojs/check` for type checking |
+| Hosting & CI/CD | GitHub + Hostinger automated deployments |
 
-Five dependencies in total. Nothing else is installed.
+---
 
 ## Requirements
 
-- **Node.js 22.12 or newer** — Astro 7's floor. Node **22.19+** or **24+** is
-  recommended, because some transitive dependencies declare 22.19 as theirs and
-  npm will warn otherwise.
-- npm 9.6.5 or newer (pnpm, yarn and bun work too).
+- **Node.js 22.12+** (Node 22.19+ or 24+ recommended)
+- **npm 9.6.5+** (or pnpm / yarn / bun)
 
-## Installation
+---
+
+## Installation & Scripts
 
 ```bash
-git clone https://github.com/Scintillaweb/swp-freelancer-portfolio.git
-cd swp-freelancer-portfolio
+git clone [https://github.com/thejaseemabbasi/jaseem-portfolio-main.git](https://github.com/thejaseemabbasi/jaseem-portfolio-main.git)
+cd jaseem-portfolio-main
 npm install
-```
 
-## Development
+Command,Purpose
+npm run dev,Start local dev server at http://localhost:4321
+npm run build,Build static production output to dist/
+npm run preview,Preview the built dist/ output locally
+npm run check,Run astro check for TypeScript and template diagnostics
+npm run sync,Regenerate content collection types
 
-```bash
-npm run dev        # http://localhost:4321
-```
-
-## Build
-
-```bash
-npm run build      # static output in dist/
-```
-
-## Preview
-
-```bash
-npm run preview    # serve the built site locally
-```
-
-## Other scripts
-
-```bash
-npm run check      # astro check — TypeScript and template diagnostics
-npm run sync       # regenerate content collection types
-```
-
-## Project structure
-
-```
-├── astro.config.mjs        # site URL, trailing slashes, sitemap
+`├── astro.config.mjs        # Site URL ([https://thejaseemabbasi.com](https://thejaseemabbasi.com)), trailing slashes, sitemap
 ├── public/
-│   ├── fonts/              # self-hosted WOFF2 + OFL licence texts
-│   ├── images/             # optimised WebP photographs
-│   ├── favicon.svg         # monogram
-│   ├── og-default.png      # fallback social card
+│   ├── fonts/              # Self-hosted WOFF2 fonts
+│   ├── images/             # Optimised WebP portraits, project covers, logos, badges, OG card
+│   ├── favicon.svg         # JA monogram favicon
 │   └── site.webmanifest
 └── src/
-    ├── config/site.ts      # ← start here
-    ├── content.config.ts   # collection schemas
-    ├── types.ts            # types for the data files
+    ├── config/site.ts      # Central site metadata, contact info, social links, SEO defaults
+    ├── content.config.ts   # Collection schemas (projects, services, blog)
+    ├── types.ts            # Shared TypeScript interfaces
     ├── content/
-    │   ├── projects/       # case studies (Markdown)
-    │   ├── services/       # service pages (Markdown)
-    │   └── blog/           # journal posts (Markdown)
-    ├── data/               # everything that is a list, not a page
+    │   ├── projects/       # Case studies (Markdown)
+    │   ├── services/       # Service pages (Markdown)
+    │   └── blog/           # Journal articles (Markdown)
+    ├── data/               # Typed lists (navigation, highlights, stats, toolkit, testimonials, FAQ, etc.)
     ├── layouts/
     │   ├── BaseLayout.astro    # <head>, header, footer, global scripts
-    │   └── PageLayout.astro    # BaseLayout + a standard page header
+    │   └── PageLayout.astro    # BaseLayout + inner page header & breadcrumbs
     ├── components/
-    │   ├── home/           # one component per homepage section
-    │   ├── cards/          # work, post, service, testimonial cards
-    │   ├── art/            # inline SVG artwork
-    │   ├── icons/          # the icon sprite
-    │   └── *.astro         # Header, Footer, Button, Seo, ContactForm …
-    ├── lib/                # date helpers, JSON-LD builders
-    ├── pages/              # routes
+    │   ├── home/           # Homepage and About section components
+    │   ├── cards/          # Work, post, service, and testimonial cards
+    │   ├── art/            # Inline SVG artwork
+    │   ├── icons/          # Custom 29-icon SVG sprite
+    │   └── *.astro         # Header, Footer, Button, Seo, ContactForm, etc.
+    ├── lib/                # Date helpers, JSON-LD schema builders
+    ├── pages/              # File-based routes
     └── styles/
-        ├── global.css      # imports the five layers below
-        ├── fonts.css       # @font-face
-        ├── tokens.css      # ← colours, type, spacing, radii
-        ├── base.css        # reset, base elements, type scale
-        ├── components.css  # buttons, chips, section headings, reveal
-        ├── sections.css    # the sixteen homepage sections
-        └── pages.css       # inner-page styles (case study, prose, form …)
+        ├── global.css      # Imports all stylesheet layers
+        ├── fonts.css       # @font-face declarations
+        ├── tokens.css      # Colours, typography, spacing, radii
+        ├── base.css        # Reset, base elements, type scale
+        ├── components.css  # Buttons, chips, section headings, reveal rules
+        ├── sections.css    # Homepage and landing section styles
+        └── pages.css       # Inner-page styles (case studies, prose, contact form)
 ```
 
-### Where content lives, and why there are two places
+Content & Architecture
+Long-form entries with their own URLs (case studies, services, journal posts) live as Markdown files in src/content/ and are validated by src/content.config.ts.
 
-Long-form things that deserve their own URL — **projects, services and journal
-posts** — are Markdown files in `src/content/`, validated by the schemas in
-`src/content.config.ts`.
+Short, repeating data lists (navigation, client logos, stats, toolkit, process stages, education/certifications, client testimonials, and FAQs) live as typed TypeScript arrays in src/data/.
 
-Short repeating things that never get their own page — **navigation,
-testimonials, process steps, awards, FAQ entries, the toolkit grid, client
-logos, stats** — are typed TypeScript arrays in `src/data/`. They are easier to
-edit and reorder than a directory of two-line Markdown files.
+Key Configuration Files
+src/config/site.ts: Stores site title, author, role, bio, email (thejaseemabbasi@gmail.com), phone, location, availability line, social links, logo paths (header-logo.webp & footer-logo.webp), and Formspree endpoint.
 
-## Customisation
+src/styles/tokens.css: Holds the colour palette (#c8f14d lime accent, #101110 ink/charcoal, #f4f4f0 off-white shell), font tokens, spacing, and border radii.
 
-### Site information
+src/data/navigation.ts: Controls primaryNav, mobileExtraNav, and footerNav. All internal links use trailing slashes (trailingSlash: 'always').
 
-Open **`src/config/site.ts`**. It holds the name, the person, the role, the
-description, the email, the phone number, the location, the availability line,
-the social links, the footer blurb, the copyright holder, the theme colour and
-the default social image. Change it and the header, footer, hero, contact page,
-metadata, structured data, RSS feed and sitemap all follow.
+src/pages/index.astro & src/pages/about.astro:
 
-### Site URL
+The homepage renders: Hero, TrustedStrip, Collaborate, StatsBand, About, Services, Toolkit, Work, Testimonials, Journal, Faq, and Cta.
 
-Set `site` in **`astro.config.mjs`** — it feeds canonical URLs, Open Graph tags,
-the sitemap, the RSS feed and `robots.txt`. You can also override it per build:
+Process and Awards (Education & Certifications) are displayed on /about/.
 
-```bash
-SITE_URL=https://example.com npm run build
-```
+Other src/data/ modules:
 
-### Colours and typography
+highlights.ts: Hero, Collaborate, About, and CTA copy
 
-Everything visual is a custom property in **`src/styles/tokens.css`**:
+clients.ts: Trusted strip client links and favicons
 
-```css
---swp-lime       /* accent            */
---swp-lime-deep  /* accent, hover     */
---swp-ink        /* near-black        */
---swp-graphite   /* dark band         */
---swp-slate      /* secondary text    */
---swp-mist       /* tinted surface    */
---swp-line       /* borders           */
---swp-shell      /* page background   */
---swp-faint      /* faded client logos */
---font-display   /* headings, buttons */
---font-body      /* everything else   */
---pad --shell    /* gutter, max width */
---r-sm … --r-pill /* radii            */
---sec            /* section rhythm    */
-```
+stats.ts: Metric counters and band headline
 
-Recolouring the theme is a matter of changing the first eight values. If you do,
-check your new pairings against WCAG AA — the shipped palette passes 4.5:1 for
-body text and 3:1 for large text and focus rings.
+toolkit.ts: Delivery, Agile, CMS, and AI operations toolset
 
-To change the typefaces, drop your WOFF2 files in `public/fonts/`, rewrite the
-`@font-face` blocks in `src/styles/fonts.css`, update the two `--font-*` tokens,
-and update the two `<link rel="preload">` tags in
-`src/layouts/BaseLayout.astro`.
+process.ts: 4-stage delivery cadence (shown on /about/)
 
-### Logo and favicon
+awards.ts: Education and certifications list (shown on /about/)
 
-The header and footer each render a logo image, configured in
-`src/config/site.ts`:
+testimonials.ts: Verified LinkedIn client & leadership recommendations
 
-```ts
-logo: {
-  header: { src: '/images/header-logo.webp', width: 164, height: 58 },
-  footer: { src: '/images/footer-logo.webp', width: 164, height: 58 },
-},
-```
+faq.ts: FAQ accordion items
 
-Two files rather than one because the header sits on white and the footer on
-near-black, so they need different colourways. Drop your own into
-`public/images/`, point the config at them, and set `width`/`height` to the
-files' real pixel dimensions — the CSS controls the displayed size (38px tall
-in the header, 46px in the footer, from `.brand img` and `.ftr-brand img` in
-`src/styles/sections.css`) while the attributes hold the ratio and stop the
-header shifting as it loads.
 
-The logo carries the wordmark, so no brand text is rendered next to it;
-`siteConfig.name` becomes the image's alt text instead.
+Adding Content
+Adding a Project Case Study
+Create src/content/projects/my-project.md (accessible at /work/my-project/):
 
-Separately, `public/favicon.svg` is an inline SVG monogram, also available as
-`#i-logo` in the icon sprite. If you change it, regenerate
-`apple-touch-icon.png`, `icon-192.png` and `icon-512.png` to match.
-
-### Navigation
-
-**`src/data/navigation.ts`** holds three lists: `primaryNav` (header and
-drawer), `mobileExtraNav` (extra drawer links) and `footerNav`. Write hrefs
-with a trailing slash — the site is built with `trailingSlash: 'always'`.
-
-A `primaryNav` entry may carry an `anchor`. On the homepage that link scrolls to
-the section instead of navigating away; on every other page it uses the real
-URL.
-
-### Homepage sections
-
-`src/pages/index.astro` is a list of fourteen components. Reorder them, or
-delete the ones you do not want:
-
-```astro
-<Hero /> <TrustedStrip /> <Collaborate /> <StatsBand /> <About />
-<Services /> <Toolkit /> <Work /> <Process /> <Awards />
-<Testimonials /> <Journal /> <Faq /> <Cta id="contact" />
-```
-
-The copy for the one-of-a-kind sections (hero, collaborate, about, CTA and the
-section headings) lives in `src/data/highlights.ts`.
-
-#### The "Working together" visuals
-
-That section shows a staggered pair of images, set in `collaborate.images` in
-`src/data/highlights.ts`. Swap the two files, or point it at your own.
-
-The theme also ships two inline SVG device mockups — `BookletMock.astro` and
-`TabletMock.astro` in `src/components/art/` — which is what that slot used
-before. To use artwork instead of photography, drop them back into
-`src/components/home/Collaborate.astro`:
-
-```astro
-<div class="mocks">
-  <div class="mock mock-a"><BookletMock /></div>
-  <div class="mock mock-b"><TabletMock /></div>
-</div>
-```
-
-`.mock img` and `.mock svg` share the same sizing rules, so either works
-without touching the CSS.
-
-Both slots are `aspect-ratio: 1 / 1`, which keeps the two images the same
-height — the staggered look comes from `margin-top` on `.mock-a` and
-`margin-bottom` on `.mock-b`, not from differing shapes. Change the ratio in
-`src/styles/sections.css` if your images suit a different one; the bundled
-mockups were drawn on a 4/5 canvas.
-
-### The other data files
-
-| File | Controls |
-| --- | --- |
-| `src/data/clients.ts` | Marquee logos and the strip's label |
-| `src/data/stats.ts` | The three counters, the band headline, the reel poster |
-| `src/data/toolkit.ts` | The toolkit grid |
-| `src/data/process.ts` | The four process stages |
-| `src/data/awards.ts` | The recognition list |
-| `src/data/testimonials.ts` | Quotes, names, roles, avatars, ratings |
-| `src/data/faq.ts` | Accordion entries and the aside |
-
-Each is a typed array; the types are in `src/types.ts`, so your editor will tell
-you when a field is missing.
-
-### The studio reel
-
-`stats.ts` exports a `reel` object. Leave `embedUrl` empty and the poster frame
-renders on its own. Set it to a YouTube or Vimeo embed URL and a play button
-appears that swaps the poster for the iframe on click — so nothing third-party
-loads unless a visitor asks for it.
-
-## Adding a project
-
-Create `src/content/projects/my-project.md`. The filename becomes the URL:
-`/work/my-project/`.
-
-```markdown
+YAML
 ---
-title: Project name
-client: Client name
+title: Project Name
+client: Client Name
 year: '2026'
-category: Product          # Product | Brand | Web
-excerpt: One line, shown on the card
-description: One or two sentences, used as the meta description
+category: ['Enterprise CMS', 'SaaS']   # Website | Enterprise CMS | Game | Mobile App | Blockchain | SaaS
+excerpt: One-line summary shown on cards.
+description: Meta description for search and social previews.
 image:
   src: /images/my-project.webp
-  alt: A real description of what the photograph shows
+  alt: Descriptive alt text
   width: 900
   height: 675
-services: ['Interface design', 'Design system']
-technologies: ['Figma', 'Design tokens']
+services: ['Program delivery', 'Scrum execution']
+technologies: ['Sitecore', 'Azure DevOps']
 results:
-  - value: '+44%'
-    label: What that number measures
-externalUrl: https://example.com   # optional, adds a "Visit the site" button
-featured: true             # true puts it on the homepage
-order: 1                   # lower sorts first
-draft: false               # drafts are visible in dev, excluded from builds
+  - value: '30%'
+    label: Faster delivery cycle
+externalUrl: [https://example.com](https://example.com)
+featured: true
+order: 1
+draft: false
 ---
+Adding a Journal Post
+Create src/content/blog/my-post.md (accessible at /journal/my-post/):
 
-## A heading
-
-The body is ordinary Markdown and renders into the case-study column.
-```
-
-Put the image in `public/images/` and give `width` and `height` its real pixel
-dimensions — they reserve the space and stop the layout shifting.
-
-**Using artwork instead of a photograph.** Drop `image` and set `artwork`
-instead:
-
-```yaml
-artwork: identity          # identity | dashboard | app-screens
-```
-
-To add your own, create a component in `src/components/art/`, register it in
-`src/components/art/Artwork.astro`, and add its key to the `artwork` enum in
-`src/content.config.ts`.
-
-**Categories.** The filter chips on `/work` are generated from the categories in
-use, so you only need to widen the `category` enum in `src/content.config.ts` to
-add one.
-
-## Adding a journal post
-
-Create `src/content/blog/my-post.md` → `/journal/my-post/`.
-
-```markdown
+YAML
 ---
-title: Post title
-description: One or two sentences, used on the card and as the meta description
+title: Post Title
+description: Short summary for cards and meta tags.
 pubDate: 2026-07-22
-updatedDate: 2026-08-01    # optional
-category: Product
-readingTime: 6 min read
-author: Robin Vale
-tags: ['design systems', 'naming']
+category: AI Operations
+readingTime: 5 min read
+author: Jaseem Abbasi
+tags: ['ai-ops', 'automation']
 image:
   src: /images/my-post.webp
-  alt: A real description of what the photograph shows
+  alt: Descriptive alt text
   width: 800
   height: 550
 featured: false
 draft: false
 ---
+Adding a Service
+Create src/content/services/my-service.md (accessible at /services/my-service/):
 
-Ordinary Markdown. Headings, lists, blockquotes, code blocks and links are all
-styled by the `.prose` rules in `src/styles/pages.css`.
-```
-
-`readingTime` is a plain string rather than a computed value, so you stay in
-control of the wording and the build stays dependency-free.
-
-Posts sort by `pubDate`, newest first. The three most recent appear on the
-homepage; `/journal/` lists them all. There is no pagination — with a handful of
-posts it costs more than it gives. If you accumulate enough to want it,
-Astro's [`paginate()`](https://docs.astro.build/en/guides/routing/#pagination)
-drops into `src/pages/journal/` without touching anything else.
-
-## Adding a service
-
-Create `src/content/services/my-service.md` → `/services/my-service/`.
-
-```markdown
+YAML
 ---
-title: Service name
-icon: layers               # any id from the icon sprite
-number: S/07               # the label in the card corner
-excerpt: One or two lines, shown on the card
-description: Used as the meta description
-tags: ['Flows', 'States']
+title: Service Name
+icon: layers
+number: S/06
+excerpt: Short summary shown on the service card.
+description: Meta description.
+tags: ['Delivery', 'Governance']
 features:
-  - Listed under "What is included"
+  - Deliverable or capability item
 process:
-  - title: Frame
-    body: Shown in the sidebar under "How it runs"
+  - title: Stage Name
+    body: Stage description
 ctaLabel: Ask for a scope
-order: 7
+order: 6
 draft: false
 ---
+Contact Form & Deployment
+Contact Form: Configured via contact.formEndpoint in src/config/site.ts (Formspree). Submissions run via fetch in src/components/ContactForm.astro, open a native <dialog> confirmation modal on success, and reset the form. Includes a _gotcha honeypot field for spam protection.
 
-Markdown body.
-```
+Deployment: Connected to Hostinger from the main branch (npm run build outputs static files to dist/).
 
-The footer lists the first five services automatically.
+Accessibility & Performance
+Accessibility: Skip link to <main id="main">, visible :focus-visible outlines, native <details> FAQ panels, keyboard-accessible nav drawer with Escape handling, aria-live filter counts, and WCAG AA contrast ratios.
 
-## Contact form
+Performance: Zero third-party tracking scripts or font CDNs, pre-sized local WebP images with explicit width/height, lazy-loaded below-the-fold media, and fetchpriority="high" on the hero portrait.
 
-The form at `/contact/` is a real, accessible, labelled form with a honeypot
-field — but a static site has nowhere to post it, so **it ships disconnected**.
-Until you connect it, the page says so and the submit button is disabled. It
-does not pretend to work.
+Contact
+Portfolio: https://thejaseemabbasi.com/
 
-To connect it, set `contact.formEndpoint` in `src/config/site.ts`:
+LinkedIn: https://www.linkedin.com/in/jaseemabbasi/
 
-**[Formspree](https://formspree.io)**
-
-```ts
-formEndpoint: 'https://formspree.io/f/YOUR_FORM_ID',
-```
-
-**[Web3Forms](https://web3forms.com)**
-
-```ts
-formEndpoint: 'https://api.web3forms.com/submit',
-```
-
-Web3Forms also needs an access key. Add it as a hidden input in
-`src/components/ContactForm.astro`:
-
-```astro
-<input type="hidden" name="access_key" value={import.meta.env.PUBLIC_WEB3FORMS_KEY} />
-```
-
-and put the key in `.env` as `PUBLIC_WEB3FORMS_KEY`. A Web3Forms access key is
-designed to be public, so this is safe — but never commit a secret this way.
-
-**[Netlify Forms](https://docs.netlify.com/forms/setup/)**
-
-The form already carries `name="contact"` and the matching
-`<input type="hidden" name="form-name" value="contact">`. Add `data-netlify`
-to the `<form>` tag in `src/components/ContactForm.astro` and set:
-
-```ts
-formEndpoint: '/',
-```
-
-**Your own API.** Point `formEndpoint` at any URL that accepts a
-`POST` of `application/x-www-form-urlencoded`.
-
-The form posts `name`, `email`, `company`, `project_type` and `message`, plus
-`_gotcha` — the honeypot, which real people leave empty. Reject anything that
-arrives with it filled in.
-
-No API key, token or credential is committed anywhere in this repository.
-
-## Deployment
-
-The build is plain static files in `dist/`. Set `site` in `astro.config.mjs`
-first, then:
-
-**Vercel** — import the repository. Framework preset: Astro. Build
-`npm run build`, output `dist`. No adapter needed.
-
-**Netlify** — build `npm run build`, publish directory `dist`.
-
-**Cloudflare Pages** — framework preset Astro, build `npm run build`, output
-`dist`. Set `NODE_VERSION` to `22` or higher in the environment variables.
-
-**GitHub Pages** — use the official
-[`withastro/action`](https://github.com/withastro/action). For a *project*
-page served from a subpath, also set `base` in `astro.config.mjs`:
-
-```js
-site: 'https://your-username.github.io',
-base: '/swp-freelancer-portfolio',
-```
-
-**Any static host** — upload `dist/`. The site needs no server runtime. Point
-your 404 handler at `/404.html`; Netlify, Vercel, Cloudflare Pages and GitHub
-Pages all do this automatically.
-
-## Images
-
-The fourteen photographs in `public/images/` are all
-[CC0 1.0 Public Domain](https://creativecommons.org/publicdomain/zero/1.0/) —
-free to use, modify and redistribute, commercially included, with no
-attribution required. Twelve come from [Pxhere](https://pxhere.com/) and two
-from [StockSnap](https://stocksnap.io/). Every one is credited with its source
-page in [CREDITS.md](CREDITS.md) so you can verify it yourself.
-
-They are stored locally and pre-optimised. Nothing is hotlinked. The folder
-also holds the two brand logo files. Everything together comes to about
-525 KB, and no single page loads more than a few of them.
-
-Every image is cropped to the aspect ratio its slot needs, re-encoded as WebP,
-carries explicit `width` and `height`, and is lazy-loaded unless it is above the
-fold. Because they are already the right size and format, the theme uses plain
-`<img>` rather than `astro:assets` — that keeps `sharp` out of the dependency
-tree and the build fast. If you would rather use Astro's image pipeline, move
-the files to `src/assets/`, import them, and swap the `<img>` tags for
-`<Image>`.
-
-Give every meaningful image real alt text. Use `alt=""` only when an image is
-genuinely decorative — as the hero avatar stack is.
-
-## Icons and SVG
-
-All the artwork is custom and inline. There is no icon library.
-
-The 29-icon sprite is rendered once per page from
-`src/components/icons/IconSprite.astro` and referenced through a small
-component:
-
-```astro
-<Icon name="arrow" class="ic-sm" />
-<Icon name="mail" label="Email" />   <!-- labelled, so it is exposed to AT -->
-```
-
-Without a `label`, an icon is `aria-hidden` — correct for decoration beside
-text. Every icon inherits `currentColor`, so the same symbol works on light and
-dark surfaces.
-
-To add one, drop a `<g id="i-yourname">` into the sprite on a 24×24 viewBox and
-add the name to `IconName` in `src/types.ts`.
-
-## Accessibility
-
-What the theme does, so you know what not to undo:
-
-- A skip link, and `<main id="main">` for it to reach.
-- Visible `:focus-visible` rings on every interactive element, switching to
-  lime on dark surfaces. Nothing uses `outline: none`.
-- The FAQ is a native `<details name="…">` group: exclusive open/close,
-  keyboard support and correct semantics from the browser, with no JavaScript.
-  The panel animation is a progressive enhancement.
-- The nav drawer has `aria-expanded`, `aria-controls`, Escape-to-close, focus
-  moved in on open and returned to the trigger on close — and without
-  JavaScript it degrades to a plain visible list.
-- One `h1` per page, no skipped heading levels, landmarks on every nav.
-- `aria-current="page"` only on exact matches; ancestor sections are styled
-  through a class instead, so the attribute never lies.
-- The work filter announces its result count through an `aria-live` region.
-- Every form field has a real `<label>`; hints are wired up with
-  `aria-describedby`.
-- A palette verified at 4.5:1 for body text and 3:1 for large text.
-- `prefers-reduced-motion: reduce` disables the reveal, the marquee, the pulse
-  and the rotating mark, and the count-up renders its final value immediately.
-
-If you change the palette or the markup, re-check these.
-
-## Performance
-
-- Static HTML, no hydration, no framework runtime.
-- Roughly 5 KB of JavaScript on the homepage (about 2 KB gzipped), and less on
-  every other page. It is split across five small scripts — scroll reveal and
-  header state, the nav drawer, the marquee, the stat counters and the reel,
-  and the work filter — each shipped only to the pages that use it. Every one
-  of them is an enhancement over markup that already works.
-- One ~38 KB stylesheet (8 KB gzipped), one inline icon sprite, a 3 KB logo,
-  and two font files for a Latin-script visitor.
-- Images pre-sized, WebP, dimensioned and lazy-loaded below the fold; only the
-  hero portrait is `fetchpriority="high"`.
-- No third-party requests at all. No analytics, no font CDN, no embeds unless
-  you add a reel URL.
-
-## Browser support
-
-Current versions of Chrome, Edge, Firefox and Safari.
-
-The theme leans on a few modern CSS features and degrades cleanly where they
-are missing: `aspect-ratio`, `clamp()`, `:has`-free selectors, and
-`::details-content` with `interpolate-size` for the FAQ animation. A browser
-without `::details-content` simply toggles the accordion instantly. A browser
-without `<details name>` support allows more than one panel open at a time.
-
-## License
-
-MIT — see [LICENSE](LICENSE). Use it commercially, change it, ship it, no
-attribution required.
-
-Bundled third-party assets keep their own licences:
-
-- **Photographs** — CC0 1.0 Public Domain (Pxhere, StockSnap)
-- **Space Grotesk, Inter Tight** — SIL Open Font License 1.1
-- **`header-logo.webp` / `footer-logo.webp`** — the demo brand's own marks,
-  not covered by the MIT grant. Replace them with your own logo.
-
-[CREDITS.md](CREDITS.md) has the full accounting, including per-image source
-links and the OFL texts shipped alongside the fonts.
-
-## Credits
-
-- [Astro](https://astro.build) — the framework
-- [Pxhere](https://pxhere.com) and [StockSnap](https://stocksnap.io) — CC0 photographs
-- [Space Grotesk](https://github.com/floriankarsten/space-grotesk) by Florian
-  Karsten — display typeface
-- [Inter Tight](https://github.com/rsms/inter-tight) by Rasmus Andersson and
-  the Inter Project Authors — body typeface
-
-Icons, artwork, layout and demo copy were made for this theme.
-
-## Contributing
-
-Issues and pull requests are welcome. Before opening a PR, please run:
-
-```bash
-npm run check && npm run build
-```
+Email: thejaseemabbasi@gmail.com
