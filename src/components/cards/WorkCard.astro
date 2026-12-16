@@ -1,46 +1,292 @@
 ---
-import Icon from '../Icon.astro';
-import Artwork from '../art/Artwork.astro';
-import type { CollectionEntry } from 'astro:content';
+import type { GetStaticPaths } from 'astro';
+import { getCollection, render, type CollectionEntry } from 'astro:content';
+import BaseLayout from '~/layouts/BaseLayout.astro';
+import Breadcrumbs from '~/components/Breadcrumbs.astro';
+import Artwork from '~/components/art/Artwork.astro';
+import Button from '~/components/Button.astro';
+import Cta from '~/components/home/Cta.astro';
+import siteConfig from '~/config/site';
+import { isVisible } from '~/lib/utils';
+import { graph, breadcrumbSchema, personSchema } from '~/lib/jsonld';
+
+export const getStaticPaths = (async () => {
+  const projects = (await getCollection('projects'))
+    .filter(isVisible)
+    .sort((a, b) => a.data.order - b.order);
+
+  return projects.map((project, i) => ({
+    params: { slug: project.id },
+    props: {
+      project,
+      next: projects[(i + 1) % projects.length]!,
+    },
+  }));
+}) satisfies GetStaticPaths;
 
 interface Props {
   project: CollectionEntry<'projects'>;
-  /** Cards above the fold can skip lazy loading. */
-  eager?: boolean;
-  class?: string;
+  next: CollectionEntry<'projects'>;
 }
 
-const { project, eager = false, class: className } = Astro.props;
-const { title, excerpt, year, category, image, artwork } = project.data;
+const { project, next } = Astro.props;
+const { Content } = await render(project);
+const d = project.data;
+const categories = Array.isArray(d.category) ? d.category : d.category ? [d.category] : [];
+
+const jsonLd = graph([
+  personSchema(siteConfig),
+  breadcrumbSchema([
+    { name: 'Home', url: `${siteConfig.url}/` },
+    { name: 'Work', url: `${siteConfig.url}/work/` },
+    { name: d.title, url: `${siteConfig.url}/work/${project.id}/` },
+  ]),
+]);
 ---
 
-<a
-  class:list={['work-card', className]}
-  href={`/work/${project.id}/`}
-  data-category={category}
+<BaseLayout
+  title={d.title}
+  description={d.description}
+  image={d.image?.src}
+  imageAlt={d.image?.alt}
+  jsonLd={jsonLd}
 >
-  <div class="work-media">
-    <span class="work-year">{year}</span>
-    {
-      image ? (
-        <img
-          src={image.src}
-          alt={image.alt}
-          width={image.width}
-          height={image.height}
-          loading={eager ? 'eager' : 'lazy'}
-          decoding="async"
-        />
-      ) : artwork ? (
-        <Artwork name={artwork} label={`${title} — project artwork`} />
-      ) : null
-    }
-  </div>
-  <div class="work-body">
-    <div>
-      <h3>{title}</h3>
-      <span>{excerpt}</span>
-    </div>
-    <span class="work-go"><Icon name="arrow" class="ic-sm" /></span>
-  </div>
-</a>
+  <article>
+    <section class="wrap phero">
+      <div class="rev">
+        <Breadcrumbs items={[{ label: 'Work', href: '/work/' }, { label: d.title }]} />
+        <div class="eyebrow-row">
+          {categories.map((cat) => <span class="eyebrow" style="margin:0">{cat}</span>)}
+          <span class="eyebrow-year">&middot; {d.year}</span>
+        </div>
+        <h1 class="d1" style="font-size:clamp(38px,6.4vw,76px);margin:16px 0 20px">{d.title}</h1>
+        <p class="lead" style="max-width:58ch">{d.description}</p>
+      </div>
+    </section>
+
+    <section class="wrap" style="padding-bottom:var(--sec)">
+      <div class="case-media rev">
+        {
+          d.image ? (
+            <img
+              src={d.image.src}
+              alt={d.image.alt}
+              width={d.image.width}
+              height={d.image.height}
+              fetchpriority="high"
+              decoding="async"
+            />
+          ) : d.artwork ? (
+            <Artwork name={d.artwork} label={`${d.title} — project artwork`} />
+          ) : null
+        }
+      </div>
+
+      <div class="case-grid">
+        <div class="rev">
+          <div class="prose"><Content /></div>
+
+          {
+            d.results.length > 0 && (
+              <div class="results">
+                {d.results.map((r) => (
+                  <div class="result">
+                    <b>{r.value}</b>
+                    <span>{r.label}</span>
+                  </div>
+                ))}
+              </div>
+            )
+          }
+        </div>
+
+        <aside class="case-aside snapshot-card rev rev-d1" aria-label="Project details">
+          <div class="snapshot-head">
+            <span class="snapshot-eyebrow"><span class="snapshot-dot"></span>Project Snapshot</span>
+            <span class="snapshot-year">{d.year}</span>
+          </div>
+
+          <div class="snapshot-fact">
+            <b>Client</b>
+            <p>{d.client}</p>
+          </div>
+
+          {
+            d.role && (
+              <div class="snapshot-fact">
+                <b>My Role &amp; Team</b>
+                <p>{d.role}</p>
+              </div>
+            )
+          }
+
+          {
+            d.services.length > 0 && (
+              <div class="snapshot-fact">
+                <b>Services</b>
+                <ul>{d.services.map((s) => <li>{s}</li>)}</ul>
+              </div>
+            )
+          }
+
+          {
+            d.technologies.length > 0 && (
+              <div class="snapshot-fact">
+                <b>Tools</b>
+                <div class="snapshot-pills">
+                  {d.technologies.map((t) => <span class="snapshot-pill">{t}</span>)}
+                </div>
+              </div>
+            )
+          }
+
+          {
+            d.externalUrl && (
+              <div class="snapshot-cta">
+                <Button href={d.externalUrl} variant="primary">Visit live project</Button>
+              </div>
+            )
+          }
+        </aside>
+      </div>
+
+      <div class="nextprev">
+        <a href={`/work/${next.id}/`}>
+          <b>Next project</b>
+          <span>{next.data.title}</span>
+        </a>
+        <a href="/work/">
+          <b>Everything else</b>
+          <span>All projects</span>
+        </a>
+      </div>
+    </section>
+  </article>
+
+  <Cta />
+</BaseLayout>
+
+<style>
+  .eyebrow-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 16px;
+  }
+
+  .eyebrow-year {
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    color: var(--swp-slate);
+  }
+
+  /* Option A · Warm Mist Project Snapshot */
+  .snapshot-card {
+    background: var(--swp-mist);
+    border: 1px solid var(--swp-line);
+    border-radius: 18px;
+    padding: 24px;
+    color: var(--swp-ink);
+  }
+
+  .snapshot-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-bottom: 14px;
+    margin-bottom: 10px;
+    border-bottom: 1px solid var(--swp-line);
+  }
+
+  .snapshot-eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--swp-slate);
+  }
+
+  .snapshot-dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 999px;
+    background: var(--swp-lime);
+    display: inline-block;
+  }
+
+  .snapshot-year {
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--swp-slate);
+  }
+
+  .snapshot-fact {
+    padding: 12px 0;
+    border-bottom: 1px solid rgba(16, 17, 16, 0.08);
+  }
+
+  .snapshot-fact:last-of-type {
+    border-bottom: none;
+  }
+
+  .snapshot-fact b {
+    display: block;
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--swp-slate);
+    margin-bottom: 4px;
+  }
+
+  .snapshot-fact p {
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--swp-ink);
+    margin: 0;
+  }
+
+  .snapshot-fact ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+
+  .snapshot-fact li {
+    font-size: 13.5px;
+    color: var(--swp-ink);
+  }
+
+  .snapshot-pills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-top: 6px;
+  }
+
+  .snapshot-pill {
+    font-size: 12px;
+    font-weight: 500;
+    padding: 4px 10px;
+    border-radius: 999px;
+    background: #ffffff;
+    border: 1px solid var(--swp-line);
+    color: var(--swp-ink);
+  }
+
+  .snapshot-cta {
+    margin-top: 16px;
+  }
+
+  .snapshot-cta :global(.btn) {
+    width: 100%;
+    justify-content: center;
+  }
+</style>
