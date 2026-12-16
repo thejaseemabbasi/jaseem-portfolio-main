@@ -21,6 +21,7 @@ results:
     label: Built for institutional media operations
 featured: false
 order: 5
+draft: true
 ---
 
 ## The challenge
