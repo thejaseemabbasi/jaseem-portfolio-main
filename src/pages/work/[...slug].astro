@@ -54,7 +54,14 @@ const jsonLd = graph([
     <section class="wrap phero">
       <div class="rev">
         <Breadcrumbs items={[{ label: 'Work', href: '/work/' }, { label: d.title }]} />
-        <p class="eyebrow">{d.category} &middot; {d.year}</p>
+        <div style="display:flex;flex-wrap:wrap;align-items:center;gap:16px">
+          {(Array.isArray(d.category) ? d.category : [d.category]).map((cat) => (
+            <span class="eyebrow" style="margin:0">{cat}</span>
+          ))}
+          <span style="font-size:12px;font-weight:600;letter-spacing:.1em;color:var(--swp-slate)">
+            &middot; {d.year}
+          </span>
+        </div>
         <h1 class="d1" style="font-size:clamp(38px,6.4vw,76px);margin:16px 0 20px">{d.title}</h1>
         <p class="lead" style="max-width:58ch">{d.description}</p>
       </div>
